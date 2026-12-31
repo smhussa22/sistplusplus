@@ -41,6 +41,7 @@ include(FetchContent)
 
 add_executable(sistplusplus main.cc)
 
+target_include_directories(sistplusplus PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 # ============================================================
 # Linking
