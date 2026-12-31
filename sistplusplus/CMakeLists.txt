@@ -19,7 +19,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include(FetchContent)
 
 # Add external libraries here
-
+find_package(SQLite3 REQUIRED)
 
 # ============================================================
 # Include Directories
@@ -39,7 +39,7 @@ include(FetchContent)
 # Main Application
 # ============================================================
 
-add_executable(sistplusplus main.cc)
+add_executable(sistplusplus main.cc src/database.cc)
 
 target_include_directories(sistplusplus PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
@@ -48,7 +48,7 @@ target_include_directories(sistplusplus PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/incl
 # ============================================================
 
 # Link external libraries and internal targets here
-
+target_link_libraries(sistplusplus PRIVATE SQLite::SQLite3)
 
 # ============================================================
 # Testing

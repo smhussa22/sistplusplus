@@ -1,4 +1,5 @@
 #include "file.hh"
+#include "database.hh"
 
 #include <iostream>
 #include <filesystem>
@@ -12,6 +13,8 @@ int main()
 
     // the path that we start at
     std::filesystem::path path {"/home/maroof/SPPTest"};
+    sistplusplus::database db {"index.db"};
+
     std::vector<sistplusplus::file> files {};
     if (std::filesystem::exists(path) and std::filesystem::is_directory(path))
     {
@@ -24,7 +27,8 @@ int main()
 
                 auto file_path {entry.path()};
                 auto file_size {entry.file_size()};
-                auto last_write_time {std::chrono::time_point_cast<std::chrono::milliseconds>(entry.last_write_time()).time_since_epoch().count()};
+                auto system_time {std::chrono::clock_cast<std::chrono::system_clock>(entry.last_write_time())};
+                auto last_write_time {std::chrono::duration_cast<std::chrono::milliseconds>(system_time.time_since_epoch()).count()};
             
                 files.emplace_back(file_path, file_size, last_write_time);
 
@@ -35,12 +39,14 @@ int main()
 
     }
     
+    db.begin();
     for (const auto& file : files)
     {
 
-        std::cout << file.m_path << ": " << file.m_size << " bytes, last modified @ " << file.m_last_modified << "\n";
+        db.add_file(file);
         
     }
+    db.commit();
 
     return 0;
 
